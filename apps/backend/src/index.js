@@ -1,5 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import {PrismaClient} from '@prisma/client'
+
+const prisma = new PrismaClient()
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -7,6 +10,14 @@ const PORT = process.env.PORT || 3001;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+
+app.get( '/api/users', async (req, res)=> {
+  // get the users from the db 
+  const users = await prisma.user.findMany()
+  
+  res.json(users)
+})
 
 // Routes
 app.get('/api/health', (req, res) => {
